@@ -1,0 +1,130 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Brand: Sky Blue palette */
+    --brand-50: 0.972 0.018 210;
+    --brand-100: 0.941 0.04 210;
+    --brand-200: 0.878 0.08 210;
+    --brand-500: 0.64 0.172 232;
+    --brand-600: 0.57 0.185 236;
+    --brand-700: 0.49 0.18 240;
+    --brand-900: 0.3 0.13 245;
+
+    /* Navy dark */
+    --navy: 0.24 0.05 240;
+
+    /* WhatsApp green */
+    --whatsapp: 0.65 0.19 150;
+
+    /* Semantic tokens - light mode */
+    --background: 0.985 0.002 210;
+    --foreground: 0.18 0.03 240;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.03 240;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.03 240;
+    --primary: 0.64 0.172 232;
+    --primary-foreground: 0.99 0 0;
+    --secondary: 0.941 0.04 210;
+    --secondary-foreground: 0.3 0.13 245;
+    --muted: 0.96 0.01 210;
+    --muted-foreground: 0.52 0.04 230;
+    --accent: 0.941 0.04 210;
+    --accent-foreground: 0.49 0.18 240;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.9 0.02 210;
+    --input: 0.9 0.02 210;
+    --ring: 0.64 0.172 232;
+    --chart-1: 0.64 0.172 232;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.18 0.03 240;
+    --sidebar-primary: 0.64 0.172 232;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.941 0.04 210;
+    --sidebar-accent-foreground: 0.3 0.13 245;
+    --sidebar-border: 0.9 0.02 210;
+    --sidebar-ring: 0.64 0.172 232;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .hero-overlay {
+    background: linear-gradient(
+      135deg,
+      rgba(15, 42, 68, 0.82) 0%,
+      rgba(14, 165, 233, 0.28) 100%
+    );
+  }
+
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .floating-btn {
+    @apply fixed bottom-6 right-6 z-50 flex flex-col gap-3 items-end;
+  }
+
+  .pulse-ring {
+    animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.5);
+    }
+    70% {
+      box-shadow: 0 0 0 12px rgba(56, 189, 248, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+    }
+  }
+
+  @keyframes pulse-ring-green {
+    0% {
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+    }
+    70% {
+      box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+  }
+
+  .pulse-ring-green {
+    animation: pulse-ring-green 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  }
+}
